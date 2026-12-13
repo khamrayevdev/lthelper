@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LThelper",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Спенд, лимиты, статусы и ROI всех кабинетов Facebook. Профит считается по конверсиям пикселя × выплате.",
   "permissions": ["storage", "unlimitedStorage", "alarms", "notifications", "scripting", "tabs"],
   "host_permissions": ["https://graph.facebook.com/*", "https://*.facebook.com/*"],

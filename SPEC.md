@@ -392,6 +392,11 @@ non-digit ids, empty/too-long name, bad AAM field; accepts valid params (validat
 - Without types, the type bar, the «Тип» column, «По типу» grouping and the account's type field are hidden.
 - A type whose events were all removed uses the general event; template events do not come back.
 
+## v0.9.2 — project links
+
+- Footer on every screen: «Source» (GitHub repository) and «Telegram-канал» (t.me/traffdev).
+- `README.md` with icons and screenshots in `docs/`; the screenshots use generated demo data.
+
 ## Backlog
 
 - 24/7 alerts when Chrome is closed (needs a server; trade-off: the FB token would live outside the browser).
