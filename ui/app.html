@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>LThelper</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell" aria-busy="true">
+      <header class="topbar">
+        <div class="brand-block" aria-label="LThelper">
+          <img class="brand-mark" src="../icons/icon32.png" width="24" height="24" alt="" />
+          <span class="brand-name">LT<span>helper</span></span>
+          <span class="brand-ver" id="brand-ver"></span>
+        </div>
+
+        <label class="profile-picker">
+          <span class="sr-only">Профиль Facebook</span>
+          <select id="profile-select" aria-label="Профиль Facebook">
+            <option value="">Нет профиля</option>
+          </select>
+        </label>
+
+        <div id="period-control" class="segmented" role="group" aria-label="Период">
+          <button class="segment is-active" type="button" data-period="today" aria-pressed="true">Сегодня</button>
+          <button class="segment" type="button" data-period="yesterday" aria-pressed="false">Вчера</button>
+          <button class="segment" type="button" data-period="last_7d" aria-pressed="false">7д</button>
+          <button class="segment" type="button" data-period="last_30d" aria-pressed="false">30д</button>
+        </div>
+
+        <label class="tz-select" title="Часовой пояс отчёта: за какие сутки считать спенд">
+          <select id="tz-select" class="select select--sm" aria-label="Часовой пояс отчёта"></select>
+        </label>
+
+        <div class="topbar-actions">
+          <span id="updated-label" class="updated-label">данные не загружены</span>
+          <button
+            id="refresh-button"
+            class="icon-button refresh-button"
+            type="button"
+            title="Обновить (R)"
+            aria-label="Обновить"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 11V5m0 6h-6" /></svg>
+          </button>
+          <button
+            id="open-tab-button"
+            class="icon-button"
+            type="button"
+            title="Открыть во вкладке"
+            aria-label="Открыть во вкладке"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M14 4h6v6m0-6-9 9M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5" />
+            </svg>
+          </button>
+          <button id="settings-button" class="icon-button" type="button" title="Настройки" aria-label="Настройки">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.08A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.08A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.08A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.12.37.33.7.6 1 .3.28.68.42 1.1.4h.08v4h-.08c-.42-.02-.8.12-1.1.4-.27.3-.48.63-.6 1Z"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="health-rail" class="health-rail" role="status" aria-live="polite">
+        <span class="health-rail__fill"></span>
+      </div>
+
+      <nav id="main-tabs" class="main-tabs" aria-label="Разделы">
+        <button type="button" class="main-tab is-active" data-view="accounts" aria-current="page">Кабинеты</button>
+        <button type="button" class="main-tab" data-view="stats">Статистика</button>
+        <button type="button" class="main-tab" data-view="history">История</button>
+        <button type="button" class="main-tab" data-view="analytics">Аналитика</button>
+        <button type="button" class="main-tab" data-view="pixels">Пиксели</button>
+        <button type="button" class="main-tab" data-view="comments">Комментарии</button>
+        <button type="button" class="main-tab" data-view="alerts">
+          Алерты <span id="alert-count" class="tab-count" hidden></span>
+        </button>
+      </nav>
+
+      <section id="system-banner" class="system-banner" hidden></section>
+
+      <div id="vertical-bar" class="vertical-bar" role="group" aria-label="Фильтр по типу" hidden></div>
+
+      <section id="kpi-strip" class="kpi-strip" aria-label="Основные показатели">
+        <div class="kpi-skeleton"></div>
+      </section>
+
+
+      <main id="view-root" class="view-root" tabindex="-1">
+        <div class="initial-loader" role="status"><span class="spinner"></span><span>Загружаем данные…</span></div>
+      </main>
+    </div>
+
+    <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+    <div id="modal-root" class="modal-root" hidden></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
